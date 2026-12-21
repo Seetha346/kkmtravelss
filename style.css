@@ -1,0 +1,62 @@
+body { font-family: Arial; margin: 0; background: #f4f6fb; text-align: center; }
+header { background: #0b2a5b; color: white; padding: 40px 20px; }
+header p { color: orange; font-size: 20px; }
+section { padding: 25px; }
+h2 { color: #0b2a5b; }
+.card { background: white; margin: 12px auto; padding: 20px; max-width: 400px; border-radius: 15px; box-shadow: 0 3px 10px #ccc; font-size: 19px; }
+input { display: block; margin: 12px auto; padding: 14px; width: 85%; max-width: 400px; border: 1px solid #ccc; border-radius: 10px; }
+.hero-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+button { background: orange; color: white; border: none; padding: 15px 35px; border-radius: 30px; font-size: 18px; font-weight: bold;
+}
+.vehicle-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.hero-photos {
+  display: flex;
+  gap: 0;
+}
+
+.hero-photos .hero-img {
+  width: 50%;
+  height: 300px;
+  object-fit: cover;
+}
+.hero { position: relative; padding: 0; }
+.hero-img { height: auto; object-fit: contain; display: block; }
+.hero-text { position: absolute; top: 15px; left: 0; width: 100%; text-align: center; color: white; text-shadow: 2px 2px 5px black; }
+.hero-text h1 { margin: 0; font-size: 32px; }
+.hero-text p { margin: 5px 0; font-size: 18px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px 25px; }
+.logo { color: #14532d; font-size: 24px; font-weight: bold; line-height: 1.1; }
+.logo small { color: #16a34a; font-size: 12px; }
+.menu { font-size: 28px; color: #14532d; }
+.hero { position: relative; min-height: 540px; padding: 45px 40px 110px; background-image: linear-gradient(to right, rgba(255,255,255,0.92), rgba(255,255,255,0.25)), url('hero.jpg'); background-size: cover; background-position: center; }
+.hero-text { position: static; width: 46%; text-align: left; color: #14532d; text-shadow: none; }
+.hero-text .small { color: #16a34a; font-weight: bold; }
+.hero-text h1 { font-size: 44px; margin: 8px 0; color: #14532d; }
+.hero-text h1 span { color: #16a34a; }
+.hero-text h2 { font-size: 28px; margin: 5px 0; color: #14532d; }
+.hero-text p { font-size: 17px; color: #333; }
+.btn { display: inline-block; padding: 12px 20px; margin: 12px 8px 0 0; border-radius: 8px; text-decoration: none; font-weight: bold; }
+.btn.green { background: #16a34a; color: white; }
+.btn.white { background: white; color: #14532d; border: 2px solid #16a34a; }
+.features { position: absolute; left: 25px; right: 25px; bottom: 18px; display: flex; justify-content: space-around; background: white; border-radius: 14px; padding: 14px; text-align: center; color: #14532d; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.hero { min-height: 460px; background-image: linear-gradient(to right, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0) 70%), url('hero.jpg'); background-position: center bottom; }
+.features { bottom: 12px; padding: 10px; }
+.logo { color: white; }
+.logo small { color: #ffeb3b; }
+body{
+  font-family:'Segoe UI', Arial, sans-serif;
+}
+h1,h2,h3,.logo{
+  font-family:Georgia, serif;
+  letter-spacing:1px;
+}

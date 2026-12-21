@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tour Packages - KKM Travels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;margin:0;background:#eef2f7;text-align:center}
+header{background:linear-gradient(135deg,#071a33,#0b3d91);color:white;padding:40px 15px}
+header h1{margin:0;font-size:38px}
+header p{color:#ffd54f}
+nav a{color:white;margin:0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;padding:25px;max-width:1100px;margin:auto}
+.card{background:white;border-radius:16px;padding:25px;box-shadow:0 5px 18px #0002}
+.card h2{margin:5px;color:#071a33}
+.price{font-size:28px;font-weight:bold;color:#0b7a3e}
+.btn{display:block;background:#25d366;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px;text-align:center}
+footer{background:#071a33;color:white;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>Tour Packages</h1>
+<p>Ertiga Package Rates from Ponnamaravathy</p>
+<nav><a href="index.html">Home</a><a href="cars.html">Our Vehicles</a></nav>
+</header>
+<div class="grid" id="grid"></div>
+<footer><h3>KKM Travels</h3><p>Alavayal, Ponnamaravathy, Pudukkottai</p></footer>
+<script>
+let places=[["Madurai",4500],["Palani",4000],["Thanjavur",4500],["Rameswaram",7000],["Kodaikanal",8000],["Thiruchendur",8000],["Yercaud",9000],["Coimbatore",9000],["Thekkady",9000],["Valparai",10000],["Pondicherry",10000],["Coonoor",11000],["Mahabalipuram",11000],["Chennai",12000],["Kanyakumari",12000],["Alleppey",13000],["Kochi",13000],["Wayanad",14000],["Mysore",14000],["Bangalore",15000],["Tirupati",15000]];
+document.getElementById("grid").innerHTML=places.map(p=>`
+<div class="card"><div style="font-size:38px">📍</div>
+<h2>${p[0]}</h2><p class="price">₹${p[1].toLocaleString("en-IN")}</p>
+<p>Ertiga Tour Package</p>
+<a class="btn" style="background:#0b3d91" href="index.html?place=${p[0]}#book">Book Now</a> <a class="btn" href="https://wa.me/919360404396?text=I want ${p[0]} package">WhatsApp</a></div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Your Trip</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0;padding:20px}
+.box{max-width:500px;margin:auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002}
+h2{text-align:center;color:#0b3d91}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#ff7a00;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Book Your Trip</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<input id="pickup" placeholder="Pickup Location">
+<input id="dest" placeholder="Destination">
+<input id="date" type="date">
+<select id="vehicle">
+<option>Ertiga</option><option>car</option>
+<option>Dost</option><option>Tempo Traveller</option>
+</select>
+<button onclick="book()">Confirm Booking</button>
+</div>
+<script>
+let p=new URLSearchParams(location.search).get('place');
+if(p)dest.value=p;
+async function book(){
+    await fetch('http://127.0.0.1:5000/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,phone:phone.value,package:pickup.value+' to '+dest.value+' - '+vehicle.value,date:date.value,people:'',amount:0})});
+let t=`Booking%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value}%0AVehicle: ${vehicle.value}`;
+location.href='https://wa.me/919360404396?text='+t;
+}
+</script>
+</body>
+</html>

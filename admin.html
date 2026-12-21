@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KKM Admin</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f4f4f4}
+.card{background:white;padding:15px;margin:10px 0;border-radius:10px}
+button{background:#0a7a42;color:white;border:0;padding:10px 20px;border-radius:8px}
+input{padding:10px}
+</style>
+</head>
+<body>
+<h2>KKM Travels Admin</h2>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="loadBookings()">Login</button>
+<div id="list"></div>
+
+<script>
+async function loadBookings(){
+  const pass = document.getElementById("pass").value;
+  const res = await fetch("http://127.0.0.1:5000/api/bookings", {
+    headers: {"X-Password": pass}
+  });
+  if(!res.ok){ alert("Wrong password"); return; }
+  const data = await res.json();
+  document.getElementById("list").innerHTML = data.map(b => `
+    <div class="card">
+      <b>${b.name}</b> - ${b.phone}<br>
+      Place: ${b.package} | Date: ${b.date}<br>
+      Advance: Rs.${b.amount} | Payment: ${b.payment_status}
+    </div>`).join("");
+}
+</script>
+</body>
+</html>
