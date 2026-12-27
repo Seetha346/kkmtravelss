@@ -26,7 +26,7 @@ footer{background:#071a33;color:white;padding:25px}
 <div class="grid" id="grid"></div>
 <footer><h3>KKM Travels</h3><p>Alavayal, Ponnamaravathy, Pudukkottai</p></footer>
 <script>
-let places=[["Madurai",4500],["Palani",4000],["Thanjavur",4500],["Rameswaram",7000],["Kodaikanal",8000],["Thiruchendur",8000],["Yercaud",9000],["Coimbatore",9000],["Thekkady",9000],["Valparai",10000],["Pondicherry",10000],["Coonoor",11000],["Mahabalipuram",11000],["Chennai",12000],["Kanyakumari",12000],["Alleppey",13000],["Kochi",13000],["Wayanad",14000],["Mysore",14000],["Bangalore",15000],["Tirupati",15000]]let places=[["Pudukottai",2000],["Trichy Airport",3500],["Madurai",3500],["Thanjavur",4500],["Palani",5500],["Erode",7000],["Rameswaram",8500],["Velankanni",9000],["Thiruchendur",9500],["Kodaikanal",9500],["Pondicherry",9500],["Valparai",10000],["Coimbatore",10000],["Yercaud",10000],["Kutralam",11000],["Thiruvannamalai",12000],["Hogenakkal",13000],["Kanyakumari",15000],["Ooty",15000],["Chennai",19000]];
+let places=[["Pudukottai",2000],["Trichy Airport",3500],["Madurai",3500],["Thanjavur",4500],["Palani",5500],["Erode",7000],["Rameswaram",8500],["Velankanni",9000],["Thiruchendur",9500],["Kodaikanal",9500],["Pondicherry",9500],["Valparai",10000],["Coimbatore",10000],["Yercaud",10000],["Kutralam",11000],["Thiruvannamalai",12000],["Hogenakkal",13000],["Kanyakumari",15000],["Ooty",15000],["Chennai",19000]];
 document.getElementById("grid").innerHTML=places.map(p=>`
 <div class="card"><div style="font-size:38px">📍</div>
 <h2>${p[0]}</h2><p class="price">₹${p[1].toLocaleString("en-IN")}</p>
