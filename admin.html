@@ -28,7 +28,7 @@
 function doLogin(){
   let u = document.getElementById('user').value;
   let p = document.getElementById('pass').value;
-  let saved = localStorage.getItem('kkm_admin_pw') || 'Rajasekar#123';
+  let saved = 'Rajasekar#123';
   if(u === 'RajasekarKeerthana' && p === saved){
     document.getElementById('loginBox').style.display = 'none';
     document.getElementById('mainBox').style.display = 'block';
