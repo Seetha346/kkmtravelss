@@ -59,8 +59,6 @@ def login():
 
 @app.route("/api/bookings", methods=["GET"])
 def get_bookings():
-    if request.headers.get("X-Password") != "Rajasekar@123":
-        return jsonify({"message": "Login first"}), 401
     con = db()
     cur = con.cursor(pymysql.cursors.DictCursor)
     cur.execute("SELECT * FROM bookings ORDER BY id DESC")
