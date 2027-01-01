@@ -1,26 +1,33 @@
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
-import sqlite3
+import os
+import pymysql
 
 app = Flask(__name__, static_folder=".", static_url_path="")
 CORS(app)
 
 def db():
-    con = sqlite3.connect("bookings.db")
-    con.row_factory = sqlite3.Row
+    con = pymysql.connect(
+        host=os.environ.get("MYSQL_HOST"),
+        user=os.environ.get("MYSQL_USER"),
+        password=os.environ.get("MYSQL_PASSWORD"),
+        database=os.environ.get("MYSQL_DB"),
+        port=int(os.environ.get("MYSQL_PORT", 3306)),
+        cursorclass=pymysql.cursors.DictCursor,
+        autocommit=True
+    )
     return con
 
 con = db()
-con.execute("""
-CREATE TABLE IF NOT EXISTS bookings(
- id INTEGER PRIMARY KEY AUTOINCREMENT,
- name TEXT, phone TEXT, package TEXT,
- date TEXT, people TEXT, amount INTEGER,
- payment_status TEXT DEFAULT 'pending'
-)
-""")
-con.commit()
-con.close()
+with con.cursor() as cur:
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS bookings(
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        name VARCHAR(100), phone VARCHAR(20), package VARCHAR(100),
+        date VARCHAR(20), people VARCHAR(20), amount INT,
+        payment_status VARCHAR(20) DEFAULT 'pending'
+    )
+    """)
 @app.after_request
 def cors(r):
     r.headers['Access-Control-Allow-Origin']='*'
@@ -35,8 +42,9 @@ def home():
 def add_booking():
     d = request.json
     con = db()
-    con.execute(
-        "INSERT INTO bookings(name,phone,package,date,people,amount) VALUES(?,?,?,?,?,?)",
+      cur = con.cursor()
+    cur.execute(
+        "INSERT INTO bookings(name,phone,package,date,people,amount) VALUES(%s,%s,%s,%s,%s,%s)",
         (d.get("name"), d.get("phone"), d.get("package"), d.get("date"), d.get("people"), 500)
     )
     con.commit()
@@ -53,8 +61,10 @@ def login():
 def get_bookings():
     if request.headers.get("X-Password") != "Rajasekar@123":
         return jsonify({"message": "Login first"}), 401
-    con = db()
-    rows = con.execute("SELECT * FROM bookings ORDER BY id DESC").fetchall()
+       con = db()
+    cur = con.cursor(pymysql.cursors.DictCursor)
+    cur.execute("SELECT * FROM bookings ORDER BY id DESC")
+    rows = cur.fetchall()
     con.close()
     return jsonify([dict(r) for r in rows])
 if __name__ == "__main__":
