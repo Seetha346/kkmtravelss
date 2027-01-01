@@ -15,16 +15,30 @@ input{padding:10px}
 <input type="password" id="pass" placeholder="Password">
 <button onclick="loadBookings()">Login</button>
 <div id="list"></div>
-
 <script>
-async function loadBookings(){
-  const pass = document.getElementById("pass").value;
-  const res = await fetch("http://127.0.0.1:5000/api/bookings", {
-    headers: {"X-Password": pass}
-  });
-  if(!res.ok){ alert("Wrong password"); return; }
-  const data = await res.json();
-  document.getElementById("list").innerHTML = data.map(b => `
+const bookings = JSON.parse(localStorage.getItem('kkm_bookings') || '[]');
+function loadBookings(){
+  const list = document.getElementById('list');
+  if(bookings.length === 0){
+    list.innerHTML = '<p>No bookings yet</p>'; return;
+  }
+  list.innerHTML = bookings.map(b => 
+    `<div style="border:1px solid #ccc;padding:10px;margin:10px;border-radius:10px">
+    <b>${b.name || ''}</b> - ${b.phone || ''}<br>
+    ${b.date || ''} - ${b.place || ''}</div>`
+  ).join('');
+}
+function login(){
+  const p = document.getElementById('pw').value;
+  if(p === 'admin123'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('main').style.display='block';
+    loadBookings();
+  } else {
+    alert('Wrong password');
+  }
+}
+</script>
     <div class="card">
       <b>${b.name}</b> - ${b.phone}<br>
       Place: ${b.package} | Date: ${b.date}<br>
