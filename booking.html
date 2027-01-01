@@ -24,6 +24,8 @@ button{width:100%;padding:14px;background:#ff7a00;color:#fff;border:0;border-rad
 <option>Dost</option><option>Tempo Traveller</option>
 </select>
 <button onclick="book()">Confirm Booking</button>
+  <div id="savedMsg" style="display:none;color:green;font-weight:bold;margin-top:12px;text-align:center;">✅ Booking Saved Successfully!</div>
+<a id="waBtn" href="#" target="_blank" style="display:none;margin-top:10px;background:#25D366;color:white;padding:12px;border-radius:8px;text-align:center;text-decoration:none;font-weight:bold;">WhatsApp la Anuppu</a>
 </div>
 <script>
 let p=new URLSearchParams(location.search).get('place');
@@ -32,7 +34,7 @@ async function book(){
 let d={name:document.getElementById('name').value,phone:document.getElementById('phone').value,pickup:document.getElementById('pickup').value,dest:document.getElementById('dest').value,date:document.getElementById('date').value,vehicle:document.getElementById('vehicle').value};
 await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
 let t=`Booking%0AName: ${d.name}%0APhone: ${d.phone}%0APickup: ${d.pickup}%0ADestination: ${d.dest}%0ADate: ${d.date}%0AVehicle: ${d.vehicle}`;
-location.href='https://wa.me/919360404396?text='+t;
+document.getElementById('savedMsg').style.display='block';document.getElementById('waBtn').style.display='block';document.getElementById('waBtn').href='https://wa.me/919360404396?text='+t;
 }
 </script>
 </body>
