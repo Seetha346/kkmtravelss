@@ -14,7 +14,7 @@ input{padding:10px}
 <h2>KKM Travels Admin</h2>
 <input type="password" id="pass" placeholder="Password">
 <button onclick="loadBookings()">Login</button>
-<div id="list"></div>
+<button onclick="login()">Login</button>
 <script>
 const bookings = JSON.parse(localStorage.getItem('kkm_bookings') || '[]');
 function loadBookings(){
@@ -29,21 +29,13 @@ function loadBookings(){
   ).join('');
 }
 function login(){
-  const p = document.getElementById('pw').value;
+  const p = document.getElementById('pass').value;
   if(p === 'admin123'){
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('main').style.display='block';
+  
     loadBookings();
   } else {
     alert('Wrong password');
   }
-}
-</script>
-    <div class="card">
-      <b>${b.name}</b> - ${b.phone}<br>
-      Place: ${b.package} | Date: ${b.date}<br>
-      Advance: Rs.${b.amount} | Payment: ${b.payment_status}
-    </div>`).join("");
 }
 </script>
 </body>
