@@ -31,10 +31,18 @@ button{width:100%;padding:14px;background:#ff7a00;color:#fff;border:0;border-rad
 let p=new URLSearchParams(location.search).get('place');
 if(p)dest.value=p;
 async function book(){
-let d={name:document.getElementById('name').value,phone:document.getElementById('phone').value,pickup:document.getElementById('pickup').value,dest:document.getElementById('dest').value,date:document.getElementById('date').value,vehicle:document.getElementById('vehicle').value};
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let pk=document.getElementById('pickup').value;
+let ds=document.getElementById('dest').value;
+let dt=document.getElementById('date').value;
+let vh=document.getElementById('vehicle').value;
+let d={name:n,phone:p,pickup:pk,dest:ds,date:dt,vehicle:vh};
 await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-let t=`Booking%0AName: ${d.name}%0APhone: ${d.phone}%0APickup: ${d.pickup}%0ADestination: ${d.dest}%0ADate: ${d.date}%0AVehicle: ${d.vehicle}`;
-document.getElementById('savedMsg').style.display='block';document.getElementById('waBtn').style.display='block';document.getElementById('waBtn').href='https://wa.me/919360404396?text='+t;
+let t='Booking%0AName: '+n+'%0APhone: '+p+'%0APickup: '+pk+'%0ADest: '+ds+'%0ADate: '+dt+'%0AVehicle: '+vh;
+document.getElementById('savedMsg').style.display='block';
+document.getElementById('waBtn').style.display='block';
+document.getElementById('waBtn').href='https://wa.me/919360404396?text='+t;
 }
 </script>
 </body>
