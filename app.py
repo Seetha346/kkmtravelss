@@ -42,7 +42,7 @@ def home():
 def add_booking():
     d = request.json
     con = db()
-      cur = con.cursor()
+    cur = con.cursor()
     cur.execute(
         "INSERT INTO bookings(name,phone,package,date,people,amount) VALUES(%s,%s,%s,%s,%s,%s)",
         (d.get("name"), d.get("phone"), d.get("package"), d.get("date"), d.get("people"), 500)
