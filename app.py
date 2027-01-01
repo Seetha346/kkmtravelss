@@ -45,7 +45,7 @@ def add_booking():
     cur = con.cursor()
     cur.execute(
         "INSERT INTO bookings(name,phone,package,date,people,amount) VALUES(%s,%s,%s,%s,%s,%s)",
-        (d.get("name"), d.get("phone"), d.get("package"), d.get("date"), d.get("people"), 500)
+        (d.get("name"), d.get("phone"), (d.get("package") or (str(d.get("pickup"))+" to "+str(d.get("dest"))+" - "+str(d.get("vehicle")))), d.get("date"), (d.get("people") or 1), (d.get("amount") or 0))
     )
     con.commit()
     con.close()
