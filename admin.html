@@ -20,17 +20,13 @@ input{padding:10px}
 <button onclick="changePass()">Change Password</button>
 <button onclick="forgotPass()">Forgot Password</button>
 <script>
-const bookings = JSON.parse(localStorage.getItem('kkm_bookings') || '[]');
-function loadBookings(){
-  const list = document.getElementById('list');
-  if(bookings.length === 0){
-    list.innerHTML = '<p>No bookings yet</p>'; return;
-  }
-  list.innerHTML = bookings.map(b => 
-    `<div style="border:1px solid #ccc;padding:10px;margin:10px;border-radius:10px">
-    <b>${b.name || ''}</b> - ${b.phone || ''}<br>
-    ${b.date || ''} - ${b.place || ''}</div>`
-  ).join('');
+async function loadBookings(){
+let r=await fetch('/api/bookings');
+let bookings=await r.json();
+let list=document.getElementById('list');
+if(!bookings.length){list.innerHTML='<p>No bookings yet</p>';return;}
+list.innerHTML=bookings.map(b=>'<div style="border:1px solid #ccc;padding:10px;margin:10px;border-radius:10px"><b>'+(b.name||'')+'</b> - '+(b.phone||'')+'<br>'+(b.date||'')+' - '+(b.package||'')+'</div>').join('');
+}
 }
 function login(){
   const u = document.getElementById('user').value;
@@ -43,18 +39,18 @@ function login(){
   }
 }
 function changePass(){
-  const oldP = prompt('Old password enna?');
+  const oldP = prompt('Enter old password');
   const saved = localStorage.getItem('kkm_admin_pw') || 'admin123';
-  if(oldP !== saved){ alert('Old password thappu'); return; }
-  const newP = prompt('Pudhu password enna?');
-  if(newP){ localStorage.setItem('kkm_admin_pw', newP); alert('Password maathitachu!'); }
+  if(oldP !== saved){ alert('Old password is wrong'); return; }
+  const newP = prompt('Enter new password');
+  if(newP){ localStorage.setItem('kkm_admin_pw', newP); alert('Password changed successfully!'); }
 }
 function forgotPass(){
-  const code = prompt('Secret code enna?');
+  const code = prompt('Enter secret code');
   if(code === 'KKM123'){
     localStorage.setItem('kkm_admin_pw','admin123');
-    alert('Password reset aayiduchu. Pudhu password: admin123');
-  } else { alert('Secret code thappu'); }
+    alert('Password reset done. New password: admin123');
+  } else { alert('Secret code is wrong'); }
 }
 </script>
 </body>
