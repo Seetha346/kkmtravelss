@@ -2,55 +2,80 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>KKM Admin</title>
-<style>
-body{font-family:Arial;padding:20px;background:#f4f4f4}
-.card{background:white;padding:15px;margin:10px 0;border-radius:10px}
-button{background:#0a7a42;color:white;border:0;padding:10px 20px;border-radius:8px}
-input{padding:10px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - KKM Travels</title>
 </head>
-<body>
-<h2>KKM Travels Admin</h2>
-  <input id="user" placeholder="Username">
-<input type="password" id="pass" placeholder="Password">
-<button onclick="login()">Login</button>
-  <div id="list"></div>
-  <br>
-<button onclick="changePass()">Change Password</button>
-<button onclick="forgotPass()">Forgot Password</button>
+<body style="font-family:sans-serif;padding:20px;max-width:600px;margin:auto">
+<h2>KKM Travels - Admin</h2>
+
+<div id="loginBox">
+<input id="user" placeholder="Username" style="width:100%;padding:10px;margin:5px 0">
+<br>
+<input id="pass" type="password" placeholder="Password" style="width:100%;padding:10px;margin:5px 0">
+<br>
+<button onclick="doLogin()" style="padding:10px 20px;background:#000;color:#fff;border:none;border-radius:8px">Login</button>
+<button onclick="doForgot()" style="padding:10px">Forgot Password</button>
+</div>
+
+<div id="mainBox" style="display:none">
+<h3>Bookings</h3>
+<button onclick="loadBookings()">Refresh</button>
+<button onclick="doChange()">Change Password</button>
+<div id="list"></div>
+</div>
+
 <script>
-async function loadBookings(){
-let r=await fetch('/api/bookings');
-let bookings=await r.json();
-let list=document.getElementById('list');
-if(!bookings.length){list.innerHTML='<p>No bookings yet</p>';return;}
-list.innerHTML=bookings.map(b=>'<div style="border:1px solid #ccc;padding:10px;margin:10px;border-radius:10px"><b>'+(b.name||'')+'</b> - '+(b.phone||'')+'<br>'+(b.date||'')+' - '+(b.package||'')+'</div>').join('');
-}
-}
-function login(){
-  const u = document.getElementById('user').value;
-  const saved = localStorage.getItem('kkm_admin_pw') || 'Rajasekar@123';
-  const p = document.getElementById('pass').value;
-  if(u === 'Rajasekarkeerthana' && p === saved){
+function doLogin(){
+  let u = document.getElementById('user').value;
+  let p = document.getElementById('pass').value;
+  let saved = localStorage.getItem('kkm_admin_pw') || 'Rajasekar@123';
+  if(u === 'RajasekarKeerthana' && p === saved){
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('mainBox').style.display = 'block';
     loadBookings();
   } else {
     alert('Username / Password wrong');
   }
 }
-function changePass(){
-  const oldP = prompt('Enter old password');
-  const saved = localStorage.getItem('kkm_admin_pw') || 'admin123';
-  if(oldP !== saved){ alert('Old password is wrong'); return; }
-  const newP = prompt('Enter new password');
-  if(newP){ localStorage.setItem('kkm_admin_pw', newP); alert('Password changed successfully!'); }
+
+async function loadBookings(){
+  let list = document.getElementById('list');
+  list.innerHTML = 'Loading...';
+  try{
+    let r = await fetch('/api/bookings');
+    let b = await r.json();
+    if(!b.length){
+      list.innerHTML = '<p>No bookings yet</p>';
+      return;
+    }
+    list.innerHTML = b.map(x => '<div style="border:1px solid #ccc;padding:10px;margin:10px 0;border-radius:10px"><b>' + (x.name||'') + '</b> - ' + (x.phone||'') + '<br>' + (x.date||'') + ' - ' + (x.package||'') + '</div>').join('');
+  } catch(e){
+    list.innerHTML = 'Error loading bookings';
+  }
 }
-function forgotPass(){
-  const code = prompt('Enter secret code');
-  if(code === 'KKM123'){
-    localStorage.setItem('kkm_admin_pw','admin123');
-    alert('Password reset done. New password: admin123');
-  } else { alert('Secret code is wrong'); }
+
+function doChange(){
+  let o = prompt('Enter old password');
+  let s = localStorage.getItem('kkm_admin_pw') || 'Rajasekar#123';
+  if(o !== s){
+    alert('Old password is wrong');
+    return;
+  }
+  let n = prompt('Enter new password');
+  if(n){
+    localStorage.setItem('kkm_admin_pw', n);
+    alert('Password changed successfully!');
+  }
+}
+
+function doForgot(){
+  let c = prompt('Enter secret code');
+  if(c === 'KKM123'){
+    localStorage.setItem('kkm_admin_pw', 'Rajasekar#123');
+    alert('Password reset done. New password: Rajasekar#123');
+  } else {
+    alert('Secret code is wrong');
+  }
 }
 </script>
 </body>
