@@ -29,7 +29,7 @@ button{width:100%;padding:14px;background:#ff7a00;color:#fff;border:0;border-rad
 let p=new URLSearchParams(location.search).get('place');
 if(p)dest.value=p;
 async function book(){
-    await fetch('http://127.0.0.1:5000/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,phone:phone.value,package:pickup.value+' to '+dest.value+' - '+vehicle.value,date:date.value,people:'',amount:0})});
+    await fetch('api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,phone:phone.value,package:pickup.value+' to '+dest.value+' - '+vehicle.value,date:date.value,people:'',amount:0})});
 let t=`Booking%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value}%0AVehicle: ${vehicle.value}`;
 location.href='https://wa.me/919360404396?text='+t;
 }
