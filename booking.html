@@ -29,8 +29,9 @@ button{width:100%;padding:14px;background:#ff7a00;color:#fff;border:0;border-rad
 let p=new URLSearchParams(location.search).get('place');
 if(p)dest.value=p;
 async function book(){
-    await fetch('api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,phone:phone.value,package:pickup.value+' to '+dest.value+' - '+vehicle.value,date:date.value,people:'',amount:0})});
-let t=`Booking%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value}%0AVehicle: ${vehicle.value}`;
+let d={name:document.getElementById('name').value,phone:document.getElementById('phone').value,pickup:document.getElementById('pickup').value,dest:document.getElementById('dest').value,date:document.getElementById('date').value,vehicle:document.getElementById('vehicle').value};
+await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+let t=`Booking%0AName: ${d.name}%0APhone: ${d.phone}%0APickup: ${d.pickup}%0ADestination: ${d.dest}%0ADate: ${d.date}%0AVehicle: ${d.vehicle}`;
 location.href='https://wa.me/919360404396?text='+t;
 }
 </script>
